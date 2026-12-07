@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eden University — Student Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <div id="login-view" class="login-wrapper">
+    <div class="login-card">
+      <div class="brand-header">
+        <div class="logo-container">
+          <!-- Hardcoded University Logo (place your image as logo.png in the root folder) -->
+          <img
+            src="logo.png"
+            alt="Eden University Logo"
+            class="university-logo"
+            onerror="this.style.display='none'; document.getElementById('fallback-crest').style.display='block';"
+          />
+          <!-- Fallback SVG Crest if logo.png is not yet placed in the root directory -->
+          <svg id="fallback-crest" style="display: none;" viewBox="0 0 100 110" width="84" height="92" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 5 L90 20 V55 C90 80 50 102 50 102 C50 102 10 80 10 55 V20 L50 5 Z" fill="#0f2942" stroke="#d4af37" stroke-width="4"/>
+            <path d="M50 14 L81 26 V53 C81 73 50 92 50 92 C50 92 19 73 19 53 V26 L50 14 Z" fill="none" stroke="#d4af37" stroke-width="1.5"/>
+            <path d="M32 45 Q50 38 68 45 V65 Q50 58 32 65 Z" fill="#ffffff"/>
+            <line x1="50" y1="41" x2="50" y2="61" stroke="#0f2942" stroke-width="2"/>
+            <circle cx="50" cy="28" r="4" fill="#d4af37"/>
+          </svg>
+        </div>
+
+        <h1>Eden University</h1>
+        <p class="subtitle">Student Academic &amp; Finance Portal</p>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="student-id">User ID / Student Number</label>
+          <input type="text" id="student-id" placeholder="e.g. 2024010153" required autocomplete="username" />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="password" placeholder="Enter your password" required autocomplete="current-password" />
+            <button type="button" id="toggle-password" class="icon-btn" aria-label="Toggle password visibility">Show</button>
+          </div>
+        </div>
+
+        <div id="error-msg" class="error-banner" style="display: none;"></div>
+
+        <button type="submit" class="btn-primary">Sign In to Portal</button>
+        <button type="button" id="autofill-btn" class="btn-secondary">Auto-fill Credentials</button>
+      </form>
+
+      <div class="login-footer">
+        <span>&copy; 2026 Eden University. All rights reserved.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashboard-view" class="dashboard-wrapper" style="display: none;">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="topbar-logo">
+          <img
+            src="logo.png"
+            alt="Eden University Logo"
+            class="topbar-logo-img"
+            onerror="this.style.display='none'; document.getElementById('topbar-fallback-crest').style.display='block';"
+          />
+          <svg id="topbar-fallback-crest" style="display: none;" viewBox="0 0 100 110" width="38" height="42" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 5 L90 20 V55 C90 80 50 102 50 102 C50 102 10 80 10 55 V20 L50 5 Z" fill="#0f2942" stroke="#d4af37" stroke-width="5"/>
+            <path d="M32 45 Q50 38 68 45 V65 Q50 58 32 65 Z" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div>
+          <h2>Eden University</h2>
+          <span>Official Student Portal</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="student-badge">ID: <strong>2024010153</strong></span>
+        <button id="print-btn" class="btn-outline">Print Transcript</button>
+        <button id="logout-btn" class="btn-danger">Logout</button>
+      </div>
+    </header>
+
+    <main class="dashboard-content">
+      <section class="welcome-banner">
+        <div>
+          <p class="eyebrow">Academic Session 2026</p>
+          <h3>Student Academic &amp; Financial Summary</h3>
+        </div>
+        <div class="status-pill">Enrollment Active</div>
+      </section>
+
+      <!-- SUMMARY CARDS -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Programme / Course</span>
+          <div class="stat-value">Leadership</div>
+          <span class="stat-meta">Full-Time Undergraduate</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Tuition Fees Status</span>
+          <div class="stat-value">9,500</div>
+          <span class="badge-paid">Fully Paid (Balance: 0.00)</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Student ID</span>
+          <div class="stat-value">2024010153</div>
+          <span class="stat-meta">Verified Record</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Academic Standing</span>
+          <div class="stat-value">Good Standing</div>
+          <span class="stat-meta">5 Courses Graded</span>
+        </div>
+      </section>
+
+      <!-- RESULTS TABLE -->
+      <section class="results-card">
+        <div class="card-header">
+          <div>
+            <h4>Examination Results</h4>
+            <p>Official Coursework &amp; Clinical Assessment Grades</p>
+          </div>
+          <span class="verified-tag">Registrar Verified</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Course / Module Name</th>
+                <th>Assessment Type</th>
+                <th>Grade</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td class="course-name">Mental health</td>
+                <td>Theory &amp; Clinical</td>
+                <td><span class="grade-pill grade-b">B</span></td>
+                <td><span class="pass-text">Pass</span></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td class="course-name">Medical and surgery</td>
+                <td>Theory &amp; Clinical</td>
+                <td><span class="grade-pill grade-c-plus">C+</span></td>
+                <td><span class="pass-text">Pass</span></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td class="course-name">OSCE</td>
+                <td>Practical Examination</td>
+                <td><span class="grade-pill grade-b-plus">B+</span></td>
+                <td><span class="pass-text">Pass</span></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td class="course-name">Paediatrics</td>
+                <td>Theory &amp; Clinical</td>
+                <td><span class="grade-pill grade-c">C</span></td>
+                <td><span class="pass-text">Pass</span></td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td class="course-name">IRH</td>
+                <td>Core Module</td>
+                <td><span class="grade-pill grade-a">A</span></td>
+                <td><span class="pass-text">Distinction</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
